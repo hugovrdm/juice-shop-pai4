@@ -8,7 +8,8 @@ import json, os, sys, urllib.parse, urllib.request
 from collections import Counter
 
 URL = os.environ["DD_URL"].rstrip("/")
-H = {"Authorization": f"Token {os.environ['DD_TOKEN']}", "Content-Type": "application/json"}
+H = {"Authorization": f"Token {os.environ['DD_TOKEN']}", "Content-Type": "application/json",
+     "User-Agent": "pai4-devsecops/1.0"}  # el proxy de DD rechaza el User-Agent por defecto de urllib
 PRODUCT = os.environ.get("DD_PRODUCT", "juice-shop-pai4")
 ENGAGEMENT = os.environ.get("DD_ENGAGEMENT", "CI-main")
 SEVS = ["Critical", "High", "Medium", "Low", "Info"]
