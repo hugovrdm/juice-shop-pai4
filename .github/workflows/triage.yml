@@ -1,0 +1,47 @@
+name: dd-triage
+# Triaje manual en DefectDojo. Las credenciales salen de los secrets DD_URL y DD_TOKEN.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "list = resumen y listado; false_positive = marcar FP; verify = marcar verificados"
+        type: choice
+        options: [list, false_positive, verify]
+        default: list
+      finding_ids:
+        description: "IDs de hallazgos separados por espacios (para false_positive o verify)"
+        default: ""
+      reason:
+        description: "Motivo del falso positivo"
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    env:
+      DD_URL: ${{ secrets.DD_URL }}
+      DD_TOKEN: ${{ secrets.DD_TOKEN }}
+      IDS: ${{ github.event.inputs.finding_ids }}
+      REASON: ${{ github.event.inputs.reason }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - name: Listado
+        if: github.event.inputs.action == 'list'
+        run: python3 scripts/dd_triage.py list
+      - name: Marcar falsos positivos
+        if: github.event.inputs.action == 'false_positive'
+        run: |
+          [ -n "$IDS" ] && [ -n "$REASON" ] || { echo "::error::Faltan finding_ids o reason"; exit 1; }
+          for id in $IDS; do python3 scripts/mark_false_positive.py "$id" "$REASON"; done
+          python3 scripts/dd_triage.py list | head -12
+      - name: Marcar verificados
+        if: github.event.inputs.action == 'verify'
+        run: |
+          python3 scripts/dd_triage.py verify $IDS
+          python3 scripts/dd_triage.py list | head -12
