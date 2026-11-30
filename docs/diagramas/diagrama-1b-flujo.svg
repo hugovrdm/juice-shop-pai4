@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="880" viewBox="0 0 1080 880" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<rect width="1080" height="880" fill="#ffffff"/>
+<text x="540.0" y="30" text-anchor="middle" font-size="20" font-weight="bold">Diagrama 1.b - Flujo ante una vulnerabilidad detectada</text>
+<polyline fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)" points="120.0,130 120.0,150.0 120.0,150.0 120.0,170"/>
+<polyline fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)" points="220,205.0 260,205.0 260,205.0 300,205.0"/>
+<polyline fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)" points="120.0,240 120.0,340.0 120.0,340.0 120.0,440"/>
+<polyline fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)" points="400.0,260 400.0,295.0 400.0,295.0 400.0,330"/>
+<rect x="388.0" y="285.0" width="24" height="18" fill="#fff"/>
+<text x="400.0" y="299.0" text-anchor="middle" font-size="12" font-style="italic">No</text>
+<polyline fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)" points="500,205.0 540.0,205.0 540.0,205.0 580,205.0"/>
+<rect x="528.0" y="195.0" width="24" height="18" fill="#fff"/>
+<text x="540.0" y="209.0" text-anchor="middle" font-size="12" font-style="italic">Sí</text>
+<polyline fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)" points="680.0,260 680.0,295.0 680.0,295.0 680.0,330"/>
+<rect x="668.0" y="285.0" width="24" height="18" fill="#fff"/>
+<text x="680.0" y="299.0" text-anchor="middle" font-size="12" font-style="italic">No</text>
+<polyline fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)" points="780,205.0 820.0,205.0 820.0,205.0 860,205.0"/>
+<rect x="808.0" y="195.0" width="24" height="18" fill="#fff"/>
+<text x="820.0" y="209.0" text-anchor="middle" font-size="12" font-style="italic">Sí</text>
+<polyline fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)" points="960.0,160 960.0,135.0 960.0,135.0 960.0,110"/>
+<polyline fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)" points="680.0,400 680.0,420.0 680.0,420.0 680.0,440"/>
+<polyline fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)" points="400.0,390 400.0,470.0 580,470.0"/>
+<polyline fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)" points="120.0,520 120.0,545.0 120.0,545.0 120.0,570"/>
+<polyline fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)" points="120.0,680 120.0,705.0 120.0,705.0 120.0,730"/>
+<rect x="108.0" y="695.0" width="24" height="18" fill="#fff"/>
+<text x="120.0" y="709.0" text-anchor="middle" font-size="12" font-style="italic">Sí</text>
+<polyline fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)" points="220,625.0 260.0,625.0 260.0,625.0 300,625.0"/>
+<rect x="248.0" y="615.0" width="24" height="18" fill="#fff"/>
+<text x="260.0" y="629.0" text-anchor="middle" font-size="12" font-style="italic">No</text>
+<polyline fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)" points="400.0,680 400.0,705.0 400.0,705.0 400.0,730"/>
+<rect x="388.0" y="695.0" width="24" height="18" fill="#fff"/>
+<text x="400.0" y="709.0" text-anchor="middle" font-size="12" font-style="italic">Sí</text>
+<polyline fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)" points="500,625.0 540.0,625.0 540.0,625.0 580,625.0"/>
+<rect x="528.0" y="615.0" width="24" height="18" fill="#fff"/>
+<text x="540.0" y="629.0" text-anchor="middle" font-size="12" font-style="italic">No</text>
+<polyline fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)" points="780,625.0 820.0,625.0 820.0,625.0 860,625.0"/>
+<polyline fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)" points="960.0,670 960.0,700.0 960.0,700.0 960.0,730"/>
+<rect x="20" y="60" width="200" height="70" rx="10" fill="#e6e6e6" stroke="#666666" stroke-width="1.5"/>
+<text x="120.0" y="91.7" text-anchor="middle" font-size="12" font-weight="bold">Una herramienta detecta</text>
+<text x="120.0" y="106.7" text-anchor="middle" font-size="12">una vulnerabilidad</text>
+<rect x="20" y="170" width="200" height="70" rx="10" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<text x="120.0" y="194.2" text-anchor="middle" font-size="12" font-weight="bold">Se añade al informe</text>
+<text x="120.0" y="209.2" text-anchor="middle" font-size="12">(JSON/XML) y se sube</text>
+<text x="120.0" y="224.2" text-anchor="middle" font-size="12">como artefacto</text>
+<polygon points="400.0,150 500,205.0 400.0,260 300,205.0" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<text x="400.0" y="201.7" text-anchor="middle" font-size="12" font-weight="bold">¿Supera el umbral</text>
+<text x="400.0" y="216.7" text-anchor="middle" font-size="12">de gates.json?</text>
+<rect x="300" y="330" width="200" height="60" rx="10" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+<text x="400.0" y="356.7" text-anchor="middle" font-size="12" font-weight="bold">OK: el pipeline</text>
+<text x="400.0" y="371.7" text-anchor="middle" font-size="12">continúa</text>
+<polygon points="680.0,150 780,205.0 680.0,260 580,205.0" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<text x="680.0" y="194.2" text-anchor="middle" font-size="12" font-weight="bold">¿Gate bloqueante</text>
+<text x="680.0" y="209.2" text-anchor="middle" font-size="12">(SCA/IaC) y</text>
+<text x="680.0" y="224.2" text-anchor="middle" font-size="12">enforce_gates=true?</text>
+<rect x="580" y="330" width="200" height="70" rx="10" fill="#fff2cc" stroke="#d6b656" stroke-width="1.5"/>
+<text x="680.0" y="354.2" text-anchor="middle" font-size="12" font-weight="bold">AVISO en el log:</text>
+<text x="680.0" y="369.2" text-anchor="middle" font-size="12">el pipeline continúa</text>
+<text x="680.0" y="384.2" text-anchor="middle" font-size="12">(Semgrep, ZAP)</text>
+<rect x="860" y="160" width="200" height="90" rx="10" fill="#f8cecc" stroke="#b85450" stroke-width="1.5"/>
+<text x="960.0" y="194.2" text-anchor="middle" font-size="12" font-weight="bold">FALLA: el pipeline se</text>
+<text x="960.0" y="209.2" text-anchor="middle" font-size="12">detiene, el deploy</text>
+<text x="960.0" y="224.2" text-anchor="middle" font-size="12">no se ejecuta</text>
+<rect x="860" y="40" width="200" height="70" rx="10" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"/>
+<text x="960.0" y="71.7" text-anchor="middle" font-size="12" font-weight="bold">Se abre un issue en</text>
+<text x="960.0" y="86.7" text-anchor="middle" font-size="12">GitHub (aviso al equipo)</text>
+<rect x="580" y="440" width="200" height="60" rx="10" fill="#e6e6e6" stroke="#666666" stroke-width="1.5"/>
+<text x="680.0" y="474.2" text-anchor="middle" font-size="12" font-weight="bold">deploy (solo main)</text>
+<rect x="20" y="440" width="200" height="80" rx="10" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+<text x="120.0" y="469.2" text-anchor="middle" font-size="12" font-weight="bold">vuln-management:</text>
+<text x="120.0" y="484.2" text-anchor="middle" font-size="12">import-scan en DefectDojo</text>
+<text x="120.0" y="499.2" text-anchor="middle" font-size="12">(producto y engagement)</text>
+<polygon points="120.0,570 220,625.0 120.0,680 20,625.0" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<text x="120.0" y="621.7" text-anchor="middle" font-size="12" font-weight="bold">¿Ya existe</text>
+<text x="120.0" y="636.7" text-anchor="middle" font-size="12">(duplicado)?</text>
+<rect x="20" y="730" width="200" height="60" rx="10" fill="#e6e6e6" stroke="#666666" stroke-width="1.5"/>
+<text x="120.0" y="756.7" text-anchor="middle" font-size="12" font-weight="bold">Se marca duplicado</text>
+<text x="120.0" y="771.7" text-anchor="middle" font-size="12">(no cuenta dos veces)</text>
+<polygon points="400.0,570 500,625.0 400.0,680 300,625.0" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<text x="400.0" y="621.7" text-anchor="middle" font-size="12" font-weight="bold">Triaje:</text>
+<text x="400.0" y="636.7" text-anchor="middle" font-size="12">¿falso positivo?</text>
+<rect x="300" y="730" width="200" height="70" rx="10" fill="#e6e6e6" stroke="#666666" stroke-width="1.5"/>
+<text x="400.0" y="754.2" text-anchor="middle" font-size="12" font-weight="bold">mark_false_positive.py:</text>
+<text x="400.0" y="769.2" text-anchor="middle" font-size="12">false_p, inactivo y nota</text>
+<text x="400.0" y="784.2" text-anchor="middle" font-size="12">con el motivo</text>
+<rect x="580" y="580" width="200" height="90" rx="10" fill="#f8cecc" stroke="#b85450" stroke-width="1.5"/>
+<text x="680.0" y="614.2" text-anchor="middle" font-size="12" font-weight="bold">Verificado y priorizado</text>
+<text x="680.0" y="629.2" text-anchor="middle" font-size="12">por severidad (Critical,</text>
+<text x="680.0" y="644.2" text-anchor="middle" font-size="12">High, Medium...)</text>
+<rect x="860" y="580" width="200" height="90" rx="10" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<text x="960.0" y="614.2" text-anchor="middle" font-size="12" font-weight="bold">Corrección en el código</text>
+<text x="960.0" y="629.2" text-anchor="middle" font-size="12">o la configuración y</text>
+<text x="960.0" y="644.2" text-anchor="middle" font-size="12">nuevo push</text>
+<rect x="860" y="730" width="200" height="70" rx="10" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+<text x="960.0" y="754.2" text-anchor="middle" font-size="12" font-weight="bold">Nuevo análisis: si no</text>
+<text x="960.0" y="769.2" text-anchor="middle" font-size="12">reaparece, se cierra a mano</text>
+<text x="960.0" y="784.2" text-anchor="middle" font-size="12">(Mitigated) en DefectDojo</text>
+<text x="20" y="838" font-size="12">Rama superior: decisión del quality gate en el pipeline. Rama inferior: registro y tratamiento del hallazgo en DefectDojo.</text>
+<text x="20" y="856" font-size="12">Las dos ramas ocurren en cada ejecución: el hallazgo se registra en DefectDojo tanto si el gate bloquea como si solo avisa.</text>
+</svg>
