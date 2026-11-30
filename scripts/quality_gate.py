@@ -24,6 +24,8 @@ def trivy(name, key):
 def semgrep():
     d = load("semgrep.json")
     if d is None: return None
+    if d.get("errors"):
+        print(f"AVISO: Semgrep reporto {len(d['errors'])} errores, revisa semgrep.json")
     m = {"ERROR": "high", "WARNING": "medium", "INFO": "low"}
     return Counter(m.get(r["extra"]["severity"], "low") for r in d.get("results", []))
 
@@ -48,7 +50,11 @@ print(f"{'GATE':32} {'ENCONTRADOS':>11} {'MAX':>4} {'MODO':>6} RESULTADO")
 for g in json.load(open(cfg))["gates"]:
     c = counts[g["tool"]]
     if c is None:
-        print(f"{g['name']:32} {'sin informe':>11} {g['max']:>4} {g['mode']:>6} AVISO (informe ausente)")
+        # Fail-closed: sin informe no se puede afirmar que el gate pasa
+        blocking = g["mode"] == "block" and enforce
+        res = "FALLA (informe ausente)" if blocking else "AVISO (informe ausente)"
+        print(f"{g['name']:32} {'sin informe':>11} {g['max']:>4} {g['mode']:>6} {res}")
+        failed |= blocking
         continue
     sev = [s.strip() for s in g["severity"].split(",")]
     n = sum(c.get(s, 0) for s in sev)

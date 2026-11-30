@@ -6,6 +6,8 @@ on:
     inputs:
       enforce_gates:
         description: "true = quality gates bloqueantes; false = solo aviso"
+        type: choice
+        options: ["true", "false"]
         default: "true"
 
 permissions:
@@ -49,7 +51,7 @@ jobs:
       - name: Trivy SCA
         run: |
           mkdir -p reports
-          docker run --rm -v "$PWD:/src" aquasec/trivy:latest fs --scanners vuln \
+          docker run --rm -v "$PWD:/src" aquasec/trivy:0.76.2 fs --scanners vuln \
             --format json -o /src/reports/trivy-sca.json /src
           sudo chown -R "$USER" reports
       - uses: actions/upload-artifact@v4
@@ -63,7 +65,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir -p reports
-          docker run --rm -v "$PWD:/src" aquasec/trivy:latest config \
+          docker run --rm -v "$PWD:/src" aquasec/trivy:0.76.2 config \
             --format json -o /src/reports/trivy-iac.json /src
           sudo chown -R "$USER" reports
       - uses: actions/upload-artifact@v4
@@ -71,8 +73,7 @@ jobs:
         with: { name: report-trivy-iac, path: reports/trivy-iac.json }
 
   build-and-dast:
-    needs: [sast-semgrep, sca-trivy, iac-trivy]
-    if: always()
+    # En paralelo con los escaneres, como en el diagrama
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
@@ -81,7 +82,10 @@ jobs:
         run: |
           docker build -t app-under-test .
           docker run -d --name app -p ${APP_PORT}:3000 app-under-test
-          for i in $(seq 1 40); do curl -sf http://localhost:${APP_PORT}/ >/dev/null && break; sleep 3; done
+          for i in $(seq 1 40); do curl -sf http://localhost:${APP_PORT}/ >/dev/null && exit 0; sleep 3; done
+          echo "::error::La app no arranco en 120 s, ZAP no tendria nada que escanear"
+          docker logs app | tail -50
+          exit 1
       - name: ZAP baseline contra localhost
         run: |
           mkdir -p reports && chmod 777 reports
@@ -94,7 +98,7 @@ jobs:
 
   vuln-management:
     needs: [sast-semgrep, sca-trivy, iac-trivy, build-and-dast]
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest   # DD_URL debe ser accesible (self-hosted runner o tunel)
     steps:
       - uses: actions/checkout@v4
@@ -110,7 +114,7 @@ jobs:
 
   quality-gate:
     needs: [vuln-management]
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -128,7 +132,9 @@ jobs:
 
   deploy:
     needs: [quality-gate]
-    if: github.ref == 'refs/heads/main'
+    # success() mira toda la cadena de needs: sin esto, un fallo de DefectDojo
+    # saltaba el deploy aunque el gate pasara (run 43741548435)
+    if: ${{ !cancelled() && needs.quality-gate.result == 'success' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     steps:
       - run: echo "Despliegue simulado (solo se alcanza si el quality gate pasa)"
