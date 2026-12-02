@@ -1,0 +1,38 @@
+name: export-reports
+
+on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: "IDs de ejecuciones de devsecops (separados por espacios) y carpeta destino, formato id:carpeta"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar informes de cada ejecucion
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNS: ${{ github.event.inputs.runs }}
+        run: |
+          set -euo pipefail
+          for pair in $RUNS; do
+            id="${pair%%:*}"; dir="${pair#*:}"
+            dest="evidencias/informes/$dir"
+            mkdir -p "$dest"
+            gh run download "$id" -R "$GITHUB_REPOSITORY" -D "$dest"
+          done
+          find evidencias/informes -type f | sort
+      - name: Guardar en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evidencias/informes
+          git commit -m "Evidencias: informes de las herramientas de cada ejecucion [skip ci]" || echo "Sin cambios"
+          git push
